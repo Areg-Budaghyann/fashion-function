@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Demo shop | Fashion Function</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/favicon-180.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="shop">
+  <div data-header></div>
+  <main id="main">
+    <section class="shop-head">
+      <div class="wrap">
+        <h1>Demo shop</h1>
+        <p class="lede">Browse a sample of what the app shows: items from different kinds of stores, all checked against your size. The stores, tailors and products here are made up for this demo.</p>
+        <form class="shop-search" role="search" data-search>
+          <label for="q" class="visually-hidden">Search the shop</label>
+          <input id="q" type="search" placeholder="Describe what you want, like “vintage coat under 40000”" autocomplete="off">
+          <button class="btn btn-tape" type="submit">Search</button>
+        </form>
+        <div class="try-chips" aria-label="Example searches">
+          <span>Try:</span>
+          <button type="button" data-try="vintage coat">vintage coat</button>
+          <button type="button" data-try="dress under 15000">dress under 15000</button>
+          <button type="button" data-try="pink knit">pink knit</button>
+          <button type="button" data-try="silver">silver</button>
+          <button type="button" data-try="green velvet suit">green velvet suit</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="shop-body">
+      <div class="wrap shop-layout">
+        <aside class="filters" aria-label="Filters">
+          <details open class="filter-panel">
+            <summary>Your size and filters</summary>
+
+            <div class="filter-block">
+              <h2 class="filter-title">Your measurements</h2>
+              <p class="filter-hint">In the app this comes from a 30-second body scan. Sizes in this shop go from XXS to 5XL, and anything else can be tailor-made.</p>
+              <label class="measure" for="m-chest"><span>Chest</span><output id="m-chest-out">96 cm</output></label>
+              <input id="m-chest" type="range" min="70" max="140" value="96">
+              <label class="measure" for="m-waist"><span>Waist</span><output id="m-waist-out">76 cm</output></label>
+              <input id="m-waist" type="range" min="55" max="125" value="80">
+              <label class="check"><input type="checkbox" id="only-fit"> Only show what fits me</label>
+            </div>
+
+            <div class="filter-block">
+              <h2 class="filter-title">Your colouring</h2>
+              <div id="colouring"></div>
+              <label class="check"><input type="checkbox" id="only-colour"> Only colours that suit me</label>
+            </div>
+
+            <div class="filter-block">
+              <h2 class="filter-title">Store type</h2>
+              <div class="chips" id="f-store"></div>
+            </div>
+
+            <div class="filter-block">
+              <h2 class="filter-title">Category</h2>
+              <div class="chips" id="f-cat"></div>
+            </div>
+
+            <div class="filter-block">
+              <label class="check"><input type="checkbox" id="only-deal"> Has a QR store discount</label>
+            </div>
+            <button type="button" class="link-btn" id="reset">Clear filters</button>
+          </details>
+        </aside>
+
+        <div>
+          <div class="results-bar">
+            <p id="count" aria-live="polite"></p>
+            <label class="sort">Sort by
+              <select id="sort">
+                <option value="rec">Best for you</option>
+                <option value="low">Price, low to high</option>
+                <option value="high">Price, high to low</option>
+              </select>
+            </label>
+          </div>
+          <div class="profile-nudge" id="nudge" hidden>
+            <p><b>Get better suggestions.</b> Add your skin tone, eye and hair colour, and we’ll show the colours that suit you first.</p>
+            <button type="button" class="btn btn-tape" data-open-profile>Set up my style profile</button>
+          </div>
+          <div class="product-grid" id="grid"></div>
+          <div class="empty" id="empty" hidden>
+            <p class="empty-q" id="empty-q"></p>
+            <div class="make-card">
+              <h2>Didn’t find your desired piece of clothing? No problem.</h2>
+              <p>Our tailors will help you create whatever is on your mind, made to your measurements.</p>
+              <div class="make-actions">
+                <button type="button" class="btn btn-tape" id="empty-make">Have it made by a tailor</button>
+                <button type="button" class="link-btn" id="empty-reset">Clear search and filters</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="sheet" id="product" aria-labelledby="pd-name"></dialog>
+  <dialog class="sheet sheet-bag" id="bag" aria-labelledby="bag-title"></dialog>
+  <dialog class="sheet sheet-bag" id="make" aria-labelledby="make-title"></dialog>
+  <button type="button" class="bag-fab" id="bag-open">Bag <span id="bag-count">0</span></button>
+
+  <div data-footer></div>
+  <script src="assets/site.js"></script>
+  <script src="assets/catalog.js"></script>
+</body>
+</html>
