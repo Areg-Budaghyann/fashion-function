@@ -319,7 +319,23 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 
 .shop-body { padding-bottom: 5rem; }
 .shop-layout { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
-.filters { position: sticky; top: 5.5rem; }
+/* Desktop: the filter column scrolls on its own, so its end is always reachable.
+   Negative margins + equal padding keep the content where it was, put the
+   scrollbar in the column gap and leave room for focus rings. */
+.filters {
+  position: sticky; top: 5.5rem;
+  max-height: calc(100vh - 7rem);
+  max-height: calc(100dvh - 7rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(51,49,46,.28) transparent;
+  margin: -0.25rem -0.9rem 0 -0.25rem;
+  padding: 0.25rem 0.9rem 0.75rem 0.25rem;
+}
+.filters::-webkit-scrollbar { width: 6px; }
+.filters::-webkit-scrollbar-thumb { background: rgba(51,49,46,.28); border-radius: 999px; }
+.filters::-webkit-scrollbar-track { background: transparent; }
 .filter-panel > summary { list-style: none; font-weight: 600; padding: 0 0 0.75rem; cursor: default; pointer-events: none; }
 .filter-panel > summary::-webkit-details-marker { display: none; }
 .filter-panel > summary::after { content: none; }
@@ -334,7 +350,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .chips label:has(input:checked) { border-color: var(--rose-ink); background: var(--blush); }
 @media (max-width: 860px) {
   .shop-layout { grid-template-columns: 1fr; }
-  .filters { position: static; }
+  .filters { position: static; max-height: none; overflow: visible; margin: 0; padding: 0; }
   .filter-panel { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1.1rem; }
   .filter-panel > summary { pointer-events: auto; cursor: pointer; padding: 0; }
   .filter-panel > summary::after { content: "+"; float: right; font-family: var(--display); }
